@@ -22,6 +22,9 @@ export default ts.config(
       'prefer-arrow-functions': preferArrowFunctions
     },
     rules: {
+      complexity: ['error', 15],
+      'max-depth': ['error', 4],
+      'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
       'no-undef': 'error',
       'prefer-arrow-functions/prefer-arrow-functions': 'error',
       quotes: ['error', 'single'],
@@ -29,7 +32,22 @@ export default ts.config(
     }
   },
   {
+    extends: [ts.configs.strictTypeChecked],
     files: ['*.ts', '**/*.ts'],
-    rules: { 'no-undef': 'off' }
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
+      '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'off',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      'no-undef': 'off',
+    }
+  },
+  {
+    files: ['**/*.test.ts', '**/*.spec.ts'],
+    rules: { '@typescript-eslint/unbound-method': 'off' }
   }
 )
