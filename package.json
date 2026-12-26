@@ -22,8 +22,8 @@
 		"eslint": "^10.17.0",
 		"eslint-plugin-perfectionist": "^5.14.0",
 		"eslint-plugin-prefer-arrow-functions": "^4.0.0",
-		"globals": "^17.15.0",
-		"typescript-eslint": "^8.76.0"
+		"globals": "^17.15.1",
+		"typescript-eslint": "^8.77.0"
 	},
 	"devDependencies": {
 		"prettier-package-json": "^2.8.0",
